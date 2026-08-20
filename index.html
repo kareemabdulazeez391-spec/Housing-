@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYSC HouseLink | Find Your Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="authPage" class="auth-page">
+
+  <div class="auth-image">
+    <div class="image-overlay"></div>
+
+    <div class="auth-brand">
+      <div class="logo">H</div>
+      <span>NYSC HouseLink</span>
+    </div>
+
+    <div class="auth-caption">
+      <span class="mini-badge">🏠 HOUSING MADE EASY</span>
+      <h1>Find a home.<br><span>Find your peace.</span></h1>
+      <p>
+        Discover verified houses close to your PPA, workplace,
+        school or preferred location.
+      </p>
+    </div>
+  </div>
+
+  <div class="auth-box">
+
+    <div class="mobile-logo">
+      <div class="logo">H</div>
+      <div>
+        <strong>NYSC HouseLink</strong>
+        <small>Housing made easy</small>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+
+      <span class="welcome-label">WELCOME BACK 👋</span>
+      <h2>Sign in to your account</h2>
+      <p class="auth-subtitle">Find your next home with ease.</p>
+
+      <form id="loginFormElement">
+
+        <label>Email or Phone</label>
+        <div class="input-wrap">
+          <span>📧</span>
+          <input id="loginEmail" type="text" placeholder="you@example.com" required>
+        </div>
+
+        <label>Password</label>
+        <div class="input-wrap">
+          <span>🔒</span>
+          <input id="loginPassword" type="password" placeholder="Enter password" required>
+          <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">👁</button>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox">
+            Remember me
+          </label>
+          <a href="#" onclick="showForgot()">Forgot password?</a>
+        </div>
+
+        <button class="primary-btn full" type="submit">
+          Sign In <span>→</span>
+        </button>
+
+      </form>
+
+      <div class="divider"><span>OR</span></div>
+
+      <button class="social-btn" onclick="demoLogin()">
+        <span>G</span> Continue with Google
+      </button>
+
+      <p class="switch-text">
+        Don't have an account?
+        <button onclick="showRegister()">Create account</button>
+      </p>
+
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" class="hidden">
+
+      <span class="welcome-label">JOIN HOUSELINK 🏠</span>
+      <h2>Create your account</h2>
+      <p class="auth-subtitle">Find a comfortable place to call home.</p>
+
+      <form id="registerFormElement">
+
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <span>👤</span>
+          <input id="regName" type="text" placeholder="Your full name" required>
+        </div>
+
+        <label>Email</label>
+        <div class="input-wrap">
+          <span>📧</span>
+          <input id="regEmail" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <label>Phone Number</label>
+        <div class="input-wrap">
+          <span>📱</span>
+          <input id="regPhone" type="tel" placeholder="08012345678" required>
+        </div>
+
+        <label>Account Type</label>
+        <select id="accountType" required>
+          <option value="">Select account type</option>
+          <option>Corps Member</option>
+          <option>Student</option>
+          <option>Worker / Professional</option>
+          <option>House Seeker</option>
+          <option>House Owner</option>
+          <option>House Agent</option>
+        </select>
+
+        <label>Password</label>
+        <div class="input-wrap">
+          <span>🔒</span>
+          <input id="regPassword" type="password" placeholder="Create password" required>
+        </div>
+
+        <button class="primary-btn full" type="submit">
+          Create Account <span>→</span>
+        </button>
+
+      </form>
+
+      <p class="switch-text">
+        Already have an account?
+        <button onclick="showLogin()">Sign in</button>
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= APP ================= -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo">H</div>
+      <div>
+        <strong>HouseLink</strong>
+        <small>NYSC Housing</small>
+      </div>
+    </div>
+
+    <nav>
+
+      <button class="nav-item active" onclick="showPage('home', this)">
+        <span>🏠</span> Home
+      </button>
+
+      <button class="nav-item" onclick="showPage('search', this)">
+        <span>🔎</span> Find House
+      </button>
+
+      <button class="nav-item" onclick="showPage('map', this)">
+        <span>📍</span> Map
+      </button>
+
+      <button class="nav-item" onclick="showPage('saved', this)">
+        <span>❤️</span> Saved
+      </button>
+
+      <button class="nav-item" onclick="showPage('appointments', this)">
+        <span>📅</span> Appointments
+      </button>
+
+      <button class="nav-item" onclick="showPage('messages', this)">
+        <span>💬</span> Messages
+        <span class="notification-count">3</span>
+      </button>
+
+      <button class="nav-item" onclick="showPage('profile', this)">
+        <span>👤</span> Profile
+      </button>
+
+    </nav>
+
+    <div class="sidebar-help">
+      <span>🛡️</span>
+      <strong>Need help?</strong>
+      <p>Our support team is available to help.</p>
+      <button onclick="showToast('Support chat opening...')">Contact Support</button>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">
+      🚪 Sign Out
+    </button>
+
+  </aside>
+
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+      <div class="location">
+        <span>📍</span>
+        <div>
+          <small>Your location</small>
+          <strong id="currentLocation">Abuja, Nigeria</strong>
+        </div>
+      </div>
+
+      <div class="top-actions">
+
+        <button class="icon-btn" onclick="showToast('No new notifications')">
+          🔔
+          <i></i>
+        </button>
+
+        <div class="user-mini">
+          <div class="avatar" id="topAvatar">KA</div>
+          <div>
+            <strong id="topName">Kareem</strong>
+            <small>Corps Member</small>
+          </div>
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+    <section id="homePage" class="page">
+
+      <div class="hero-dashboard">
+
+        <div class="hero-content">
+          <span class="mini-badge">✨ HOUSE HUNTING MADE SIMPLE</span>
+
+          <h1>
+            Find a place<br>
+            <span>you'll love to call home.</span>
+          </h1>
+
+          <p>
+            Search verified houses close to your PPA,
+            workplace, school and preferred location.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="primary-btn" onclick="showPage('search')">
+              Find a House 🔎
+            </button>
+
+            <button class="outline-btn" onclick="showPage('map')">
+              Explore Map 📍
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+
+          <div class="hero-card-top">
+            <span>🎯</span>
+            <div>
+              <strong>Find near my PPA</strong>
+              <small>Smart location search</small>
+            </div>
+          </div>
+
+          <div class="ppa-input">
+            <span>📍</span>
+            <input id="ppaInput" placeholder="Enter your PPA location">
+          </div>
+
+          <button onclick="findNearPPA()" class="primary-btn full">
+            Find Houses Near PPA
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUICK STATS -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon blue">🏠</div>
+          <div>
+            <strong>2,480+</strong>
+            <span>Available Houses</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <div>
+            <strong>1,850+</strong>
+            <span>Verified Properties</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">👥</div>
+          <div>
+            <strong>3,200+</strong>
+            <span>Happy Users</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">⭐</div>
+          <div>
+            <strong>4.8/5</strong>
+            <span>User Rating</span>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- RECOMMENDED -->
+      <div class="section-heading">
+        <div>
+          <span class="section-label">RECOMMENDED FOR YOU</span>
+          <h2>Houses near your PPA</h2>
+        </div>
+        <button onclick="showPage('search')">View all →</button>
+      </div>
+
+      <div id="recommendedGrid" class="property-grid"></div>
+
+
+      <!-- HOW IT WORKS -->
+      <div class="how-section">
+
+        <div class="section-heading centered">
+          <div>
+            <span class="section-label">SIMPLE & FAST</span>
+            <h2>How HouseLink works</h2>
+          </div>
+        </div>
+
+        <div class="steps">
+
+          <div class="step">
+            <div>🔎</div>
+            <span>01</span>
+            <h3>Search</h3>
+            <p>Search for houses by location, PPA, price or house type.</p>
+          </div>
+
+          <div class="step">
+            <div>📍</div>
+            <span>02</span>
+            <h3>Explore</h3>
+            <p>View properties on the map and compare your options.</p>
+          </div>
+
+          <div class="step">
+            <div>📅</div>
+            <span>03</span>
+            <h3>Inspect</h3>
+            <p>Book an appointment with a verified agent or owner.</p>
+          </div>
+
+          <div class="step">
+            <div>💳</div>
+            <span>04</span>
+            <h3>Book</h3>
+            <p>Secure your preferred property through online booking.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+    <section id="searchPage" class="page hidden">
+
+      <div class="page-title">
+        <div>
+          <span class="section-label">PROPERTY SEARCH</span>
+          <h1>Find your next home</h1>
+          <p>Search thousands of properties across Nigeria.</p>
+        </div>
+      </div>
+
+      <div class="search-panel">
+
+        <div class="search-main">
+          <span>🔎</span>
+          <input id="searchInput" type="text" placeholder="Search area, city, PPA or property...">
+        </div>
+
+        <select id="priceFilter">
+          <option value="all">Any Price</option>
+          <option value="300000">Under ₦300,000</option>
+          <option value="500000">Under ₦500,000</option>
+          <option value="1000000">Under ₦1,000,000</option>
+          <option value="2000000">Under ₦2,000,000</option>
+        </select>
+
+        <select id="typeFilter">
+          <option value="all">All Types</option>
+          <option value="Self Contain">Self Contain</option>
+          <option value="1 Bedroom">1 Bedroom</option>
+          <option value="2 Bedroom">2 Bedroom</option>
+          <option value="3 Bedroom">3 Bedroom</option>
+          <option value="Apartment">Apartment</option>
+        </select>
+
+        <button class="primary-btn" onclick="filterProperties()">Search</button>
+
+      </div>
+
+      <div class="search-options">
+
+        <button onclick="getLocation()">📍 Near Me</button>
+        <button onclick="showToast('Map search activated')">🗺️ Search on Map</button>
+        <button onclick="showToast('Advanced filters coming soon')">⚙️ More Filters</button>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">RESULTS</span>
+          <h2 id="resultsTitle">Available Properties</h2>
+        </div>
+
+        <select class="sort-select" onchange="sortProperties(this.value)">
+          <option value="new">Newest</option>
+          <option value="low">Lowest Price</option>
+          <option value="high">Highest Price</option>
+        </select>
+      </div>
+
+      <div id="searchGrid" class="property-grid"></div>
+
+    </section>
+
+
+    <!-- ================= MAP ================= -->
+    <section id="mapPage" class="page hidden">
+
+      <div class="page-title">
+        <div>
+          <span class="section-label">LOCATION EXPLORER</span>
+          <h1>Explore houses on the map</h1>
+          <p>Find properties close to your preferred location.</p>
+        </div>
+
+        <button class="primary-btn" onclick="getLocation()">
+          📍 Locate Me
+        </button>
+      </div>
+
+      <div class="map-container">
+
+        <div class="fake-map">
+
+          <div class="map-grid"></div>
+
+          <div class="map-road road-one"></div>
+          <div class="map-road road-two"></div>
+          <div class="map-road road-three"></div>
+
+          <div class="map-label label-one">Central Area</div>
+          <div class="map-label label-two">Wuse</div>
+          <div class="map-label label-three">Garki</div>
+
+          <button class="map-pin pin-one" onclick="openProperty(1)">🏠</button>
+          <button class="map-pin pin-two" onclick="openProperty(2)">🏠</button>
+          <button class="map-pin pin-three" onclick="openProperty(3)">🏠</button>
+          <button class="map-pin pin-four" onclick="openProperty(4)">🏠</button>
+
+          <div class="user-location">
+            <span></span>
+            <small>You</small>
+          </div>
+
+        </div>
+
+        <div class="map-side">
+
+          <h3>Nearby properties</h3>
+
+          <div class="nearby-item" onclick="openProperty(1)">
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=200&q=80">
+            <div>
+              <strong>Modern Self Contain</strong>
+              <span>📍 1.8 km away</span>
+              <b>₦450,000/year</b>
+            </div>
+          </div>
+
+          <div class="nearby-item" onclick="openProperty(2)">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=200&q=80">
+            <div>
+              <strong>Luxury 1 Bedroom</strong>
+              <span>📍 2.4 km away</span>
+              <b>₦650,000/year</b>
+            </div>
+          </div>
+
+          <div class="nearby-item" onclick="openProperty(3)">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=200&q=80">
+            <div>
+              <strong>Executive Apartment</strong>
+              <span>📍 3.1 km away</span>
+              <b>₦1,200,000/year</b>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SAVED ================= -->
+    <section id="savedPage" class="page hidden">
+
+      <div class="page-title">
+        <div>
+          <span class="section-label">YOUR COLLECTION</span>
+          <h1>Saved Houses ❤️</h1>
+          <p>Properties you've saved for later.</p>
+        </div>
+      </div>
+
+      <div id="savedGrid" class="property-grid"></div>
+
+    </section>
+
+
+    <!-- ================= APPOINTMENTS ================= -->
+    <section id="appointmentsPage" class="page hidden">
+
+      <div class="page-title">
+        <div>
+          <span class="section-label">YOUR SCHEDULE</span>
+          <h1>Appointments</h1>
+          <p>Manage your house inspection appointments.</p>
+        </div>
+      </div>
+
+      <div id="appointmentsList" class="appointment-list"></div>
+
+    </section>
+
+
+    <!-- ================= MESSAGES ================= -->
+    <section id="messagesPage" class="page hidden">
+
+      <div class="page-title">
+        <div>
+          <span class="section-label">COMMUNICATION</span>
+          <h1>Messages 💬</h1>
+          <p>Chat with agents and property owners.</p>
+        </div>
+      </div>
+
+      <div class="chat-layout">
+
+        <div class="chat-list">
+
+          <div class="chat-search">
+            🔎 <input placeholder="Search conversations">
+          </div>
+
+          <div class="chat-contact active" onclick="selectChat('John Agent')">
+            <div class="avatar">JA</div>
+            <div>
+              <strong>John Agent</strong>
+              <span>Is the property still available?</span>
+            </div>
+            <small>10:30</small>
+          </div>
+
+          <div class="chat-contact" onclick="selectChat('Grace Properties')">
+            <div class="avatar purple-avatar">GP</div>
+            <div>
+              <strong>Grace Properties</strong>
+              <span>Inspection confirmed.</span>
+            </div>
+            <small>Yesterday</small>
+          </div>
+
+          <div class="chat-contact" onclick="selectChat('Mike Homes')">
+            <div class="avatar orange-avatar">MH</div>
+            <div>
+              <strong>Mike Homes</strong>
+              <span>Thank you for your enquiry.</span>
+            </div>
+            <small>Mon</small>
+          </div>
+
+        </div>
+
+        <div class="chat-window">
+
+          <div class="chat-header">
+            <div class="avatar">JA</div>
+            <div>
+              <strong id="chatName">John Agent</strong>
+              <span>🟢 Online</span>
+            </div>
+
+            <div class="chat-actions">
+              <button onclick="showToast('Voice call starting...')">📞</button>
+              <button onclick="showToast('Video call starting...')">📹</button>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+
+            <div class="message received">
+              Hello! Are you interested in the 1-bedroom apartment?
+              <small>10:28 AM</small>
+            </div>
+
+            <div class="message sent">
+              Yes. Is it still available?
+              <small>10:29 AM</small>
+            </div>
+
+            <div class="message received">
+              Yes, it is available. Would you like to inspect it?
+              <small>10:30 AM</small>
+            </div>
+
+          </div>
+
+          <form class="chat-input" onsubmit="sendMessage(event)">
+            <button type="button">📎</button>
+            <input id="messageInput" placeholder="Type a message...">
+            <button type="submit" class="send-btn">➤</button>
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= PROFILE ================= -->
+    <section id="profilePage" class="page hidden">
+
+      <div class="page-title">
+        <div>
+          <span class="section-label">ACCOUNT</span>
+          <h1>My Profile</h1>
+          <p>Manage your HouseLink account.</p>
+        </div>
+        <button class="outline-btn" onclick="showToast('Profile editing enabled')">
+          ✏️ Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-layout">
+
+        <div class="profile-card">
+
+          <div class="profile-cover"></div>
+
+          <div class="profile-info">
+            <div class="large-avatar" id="profileAvatar">KA</div>
+
+            <h2 id="profileName">Kareem Abdulazeez</h2>
+
+            <span class="verified-badge">✓ Verified Corps Member</span>
+
+            <p>📍 Abuja, Nigeria</p>
+
+            <div class="profile-stats">
+              <div>
+                <strong>8</strong>
+                <span>Saved</span>
+              </div>
+              <div>
+                <strong>4</strong>
+                <span>Bookings</span>
+              </div>
+              <div>
+                <strong>12</strong>
+                <span>Reviews</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="settings-card">
+
+          <h3>Account Settings</h3>
+
+          <div class="setting-row">
+            <div>
+              <strong>🔔 Notifications</strong>
+              <span>Receive booking and property alerts</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>📍 Location Services</strong>
+              <span>Use your location for nearby houses</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>🔐 Two-Factor Authentication</strong>
+              <span>Improve account security</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span></span>
+            </label>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- ================= PROPERTY MODAL ================= -->
+<div id="propertyModal" class="modal hidden">
+
+  <div class="modal-box property-modal">
+
+    <button class="close-modal" onclick="closeModal('propertyModal')">×</button>
+
+    <div id="propertyDetails"></div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= BOOKING MODAL ================= -->
+<div id="bookingModal" class="modal hidden">
+
+  <div class="modal-box booking-box">
+
+    <button class="close-modal" onclick="closeModal('bookingModal')">×</button>
+
+    <span class="section-label">BOOK INSPECTION</span>
+    <h2>Schedule a property viewing</h2>
+
+    <div id="bookingProperty"></div>
+
+    <form id="bookingForm">
+
+      <label>Your Name</label>
+      <input id="bookingName" required placeholder="Full name">
+
+      <label>Phone Number</label>
+      <input id="bookingPhone" required placeholder="08012345678">
+
+      <label>Preferred Date</label>
+      <input id="bookingDate" type="date" required>
+
+      <label>Preferred Time</label>
+      <select id="bookingTime" required>
+        <option value="">Select time</option>
+        <option>9:00 AM</option>
+        <option>10:00 AM</option>
+        <option>11:00 AM</option>
+        <option>12:00 PM</option>
+        <option>1:00 PM</option>
+        <option>2:00 PM</option>
+        <option>3:00 PM</option>
+        <option>4:00 PM</option>
+      </select>
+
+      <label>Appointment Type</label>
+      <select id="appointmentType">
+        <option>Physical Inspection</option>
+        <option>Virtual Tour</option>
+        <option>Video Call</option>
+        <option>Phone Call</option>
+      </select>
+
+      <button class="primary-btn full" type="submit">
+        Confirm Appointment 📅
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAYMENT MODAL ================= -->
+<div id="paymentModal" class="modal hidden">
+
+  <div class="modal-box payment-box">
+
+    <button class="close-modal" onclick="closeModal('paymentModal')">×</button>
+
+    <div class="payment-icon">💳</div>
+
+    <span class="section-label">SECURE BOOKING</span>
+
+    <h2>Reserve this property</h2>
+
+    <div id="paymentProperty"></div>
+
+    <div class="price-breakdown">
+
+      <div>
+        <span>Property rent</span>
+        <strong id="paymentRent">₦0</strong>
+      </div>
+
+      <div>
+        <span>Inspection / booking fee</span>
+        <strong>₦5,000</strong>
+      </div>
+
+      <div class="total">
+        <span>Total</span>
+        <strong id="paymentTotal">₦0</strong>
+      </div>
+
+    </div>
+
+    <div class="payment-method">
+
+      <label>
+        <input type="radio" name="payment" checked>
+        💳 Card
+      </label>
+
+      <label>
+        <input type="radio" name="payment">
+        🏦 Bank Transfer
+      </label>
+
+      <label>
+        <input type="radio" name="payment">
+        📱 USSD
+      </label>
+
+    </div>
+
+    <button class="primary-btn full" onclick="processPayment()">
+      Pay Securely 🔒
+    </button>
+
+    <small class="secure-text">
+      🔒 Your payment information is securely processed.
+    </small>
+
+  </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+  <span>✓</span>
+  <p>Success</p>
+</div>
+
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+
+  <button onclick="showPage('home')">
+    <span>🏠</span>
+    Home
+  </button>
+
+  <button onclick="showPage('search')">
+    <span>🔎</span>
+    Search
+  </button>
+
+  <button onclick="showPage('map')">
+    <span>📍</span>
+    Map
+  </button>
+
+  <button onclick="showPage('messages')">
+    <span>💬</span>
+    Chat
+  </button>
+
+  <button onclick="showPage('profile')">
+    <span>👤</span>
+    Profile
+  </button>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
